@@ -1,5 +1,5 @@
 <x-plank-layout :title="'Edit TSK-' . $task->id . ' - ' . $board->name . ' - Plank'">
-    <div class="px-6 pb-10 pt-4">
+    <div class="px-6 pb-10 pt-4" x-data="{ editId: null, editCaption: '' }">
         <nav class="mb-4 text-xs text-gray-500">
             <a href="{{ route('boards.index') }}" class="hover:text-orange-600">Boards</a>
             <span class="mx-1">/</span>
@@ -110,6 +110,48 @@
                                    class="rounded-full bg-orange-50 px-2.5 py-1 text-xs text-gray-600 hover:bg-orange-100">+ Tambah Label</a>
                             @endif
                         </div>
+
+                        {{-- LAMPIRAN GAMBAR --}}
+                        <div class="mt-6 border-t border-gray-100 pt-5">
+                            <p class="text-xs font-semibold text-gray-700">
+                                Lampiran Gambar ({{ $task->images->count() }})
+                            </p>
+
+                            {{-- Upload (terhubung ke form #upload-task-images di bawah) --}}
+                            <div class="mt-2 flex flex-wrap items-end gap-2 rounded-lg border border-dashed border-orange-200 bg-orange-50/40 p-3">
+                                <input type="file" name="images[]" form="upload-task-images" accept="image/*" multiple required class="text-xs">
+                                <input type="text" name="caption" form="upload-task-images" placeholder="Keterangan (opsional)"
+                                    class="rounded-md border-gray-200 px-2 py-1 text-xs">
+                                <button type="submit" form="upload-task-images"
+                                        class="rounded-md bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-700">
+                                    + Unggah
+                                </button>
+                            </div>
+
+                            {{-- List Gambar (Read + Edit + Delete) --}}
+                            <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                @foreach ($task->images as $image)
+                                    <div class="overflow-hidden rounded-lg border border-gray-200 bg-white">
+                                        <img src="{{ $image->url }}" alt="{{ $image->caption ?: $image->original_name }}"
+                                            class="aspect-[4/3] w-full object-cover">
+                                        <div class="p-2 text-xs">
+                                            <p class="truncate font-medium">{{ $image->caption ?: $image->original_name }}</p>
+                                            <div class="mt-2 flex gap-1">
+                                                <button type="button" @click="editId = {{ $image->id }}; editCaption = @js($image->caption ?? '')"
+                                                        class="flex-1 rounded bg-orange-50 py-1 text-[11px] font-semibold text-orange-700">
+                                                    Edit
+                                                </button>
+                                                <button type="submit" form="delete-image-{{ $image->id }}"
+                                                        onclick="return confirm('Hapus gambar ini?')"
+                                                        class="flex-1 rounded bg-red-50 py-1 text-[11px] font-semibold text-red-600">
+                                                    Hapus
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
                     </div>
 
                     {{-- KANAN --}}
@@ -194,8 +236,61 @@
                 <form id="delete-task" method="POST" action="{{ route('tasks.destroy', $task) }}" class="hidden">
                     @csrf @method('DELETE')
                 </form>
+
+                <form id="upload-task-images" method="POST" action="{{ route('tasks.images.store', $task) }}" enctype="multipart/form-data" class="hidden">
+                    @csrf
+                </form>
+
+                @foreach ($task->images as $image)
+                    <form id="delete-image-{{ $image->id }}" method="POST" action="{{ route('task-images.destroy', $image) }}" class="hidden">
+                        @csrf @method('DELETE')
+                    </form>
+                @endforeach
             @endif
         </div>
+
+        {{-- MODAL EDIT GAMBAR --}}
+<div x-show="editId !== null" x-cloak
+     @keydown.escape.window="editId = null"
+     @click.self="editId = null"
+     class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+
+    <div class="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl">
+        <div class="mb-3 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-gray-900">Edit Lampiran Gambar</h3>
+            <button type="button" @click="editId = null" class="text-gray-400 hover:text-gray-700">✕</button>
+        </div>
+
+        <form method="POST" :action="'/task-images/' + editId" enctype="multipart/form-data" class="space-y-3">
+            @csrf
+            @method('PATCH')
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-700">Keterangan Gambar</label>
+                <input type="text" name="caption" x-model="editCaption" maxlength="255"
+                       placeholder="Tulis keterangan..."
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-700">Ganti Gambar (opsional)</label>
+                <input type="file" name="image" accept="image/*" class="mt-1 block w-full text-xs">
+                <p class="mt-1 text-[11px] text-gray-400">Kosongkan jika cuma mau ganti keterangan.</p>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" @click="editId = null"
+                        class="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-700">
+                    Batal
+                </button>
+                <button type="submit"
+                        class="rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-700">
+                    Simpan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 
     </div>
 </x-plank-layout>

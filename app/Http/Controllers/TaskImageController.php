@@ -92,7 +92,7 @@ class TaskImageController extends Controller
         $attributes = $this->storeFile($task, $request->file('image'));
 
         try {
-            DB::transaction(fn () => $image->update($attributes));
+            DB::transaction(fn() => $image->update($attributes));
         } catch (Throwable $e) {
             TaskImageStorage::disk()->delete($attributes['path']); // file lama tetap utuh
             throw $e;
@@ -110,7 +110,7 @@ class TaskImageController extends Controller
 
         $path = $image->path;
 
-        DB::transaction(fn () => $image->delete());
+        DB::transaction(fn() => $image->delete());
 
         TaskImageStorage::disk()->delete($path);
 

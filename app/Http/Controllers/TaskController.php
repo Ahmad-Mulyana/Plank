@@ -77,6 +77,8 @@ class TaskController extends Controller
 
         $task->load(['labels:id', 'creator:id,name,email']);
 
+        $task->load(['labels:id', 'creator:id,name,email', 'images']);
+
         return view('tasks.edit', $this->formData($board, $task));
     }
 
@@ -108,8 +110,12 @@ class TaskController extends Controller
     // DELETE /tasks/{task}  -> tasks.destroy
     public function destroy(Task $task): RedirectResponse
     {
-        $board = $this->boardOf($task);
-        Gate::authorize('view', $board);
+        foreach ($task->images as $image) {
+            if ($image->path && Storage::disk('public')->exists($image->path)) {
+        Storage::disk('public')->delete($image->path);
+    }
+}
+        Storage::disk('public')->deleteDirectory("task-images/{$task->id}");
 
         $task->delete();
 

@@ -84,7 +84,7 @@
                                   placeholder="Jelaskan detail pekerjaan, acuan, atau kriteria selesai…"
                                   class="mt-2 w-full rounded-lg border-0 bg-orange-50/60 p-4 text-sm leading-relaxed text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-orange-500">{{ old('description', $task->description) }}</textarea>
 
-                        {{-- LABEL --}}
+                                                {{-- LABEL --}}
                         <p class="mt-5 flex items-center gap-1.5 text-xs font-semibold text-gray-700">
                             <svg class="h-3.5 w-3.5 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12V4h8l9 9-8 8-9-9Zm5-5.5h.01"/></svg>
                             Label Tugas
@@ -110,7 +110,58 @@
                                    class="rounded-full bg-orange-50 px-2.5 py-1 text-xs text-gray-600 hover:bg-orange-100">+ Tambah Label</a>
                             @endif
                         </div>
+
+                        {{-- LAMPIRAN GAMBAR --}}
+                        <div class="mt-6 border-t border-gray-100 pt-5" x-data="taskImages()">
+                            <p class="text-xs font-semibold text-gray-700">
+                                Lampiran Gambar (<span x-text="items.length"></span>)
+                            </p>
+
+                            <div class="mt-2 rounded-lg border border-dashed border-orange-200 bg-orange-50/40 p-3">
+                                <input type="file" accept="image/jpeg,image/png,image/webp" multiple class="text-xs"
+                                       @change="add($event)">
+                                <p class="mt-1 text-[11px] text-gray-400">JPG, PNG, WebP. Maks. 5 MB per file, 10 file.</p>
+                            </div>
+
+                            {{-- input ini yang benar-benar dikirim ke server --}}
+                            <input type="file" name="images[]" multiple x-ref="files" class="hidden">
+
+                            <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                <template x-for="(item, i) in items" :key="item.key">
+                                    <div class="overflow-hidden rounded-lg border border-gray-200 bg-white p-2 text-xs">
+                                        <img :src="item.url" :alt="item.file.name" class="aspect-[4/3] w-full rounded object-cover">
+                                        <p class="mt-1 truncate font-medium" x-text="item.file.name"></p>
+                                        <input type="text" name="captions[]" x-model="item.caption" maxlength="255"
+                                               placeholder="Keterangan" class="mt-1 w-full rounded-md border-gray-200 px-2 py-1 text-xs">
+                                        <div class="mt-2 flex gap-1">
+                                            <label class="flex-1 cursor-pointer rounded bg-orange-50 py-1 text-center text-[11px] font-semibold text-orange-700">
+                                                Ganti
+                                                <input type="file" accept="image/jpeg,image/png,image/webp" class="hidden"
+                                                       @change="replace(i, $event)">
+                                            </label>
+                                            <button type="button" @click="remove(i)"
+                                                    class="flex-1 rounded bg-red-50 py-1 text-[11px] font-semibold text-red-600">Hapus</button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
                     </div>
+
+                    {{-- KANAN --}}
+                    <aside class="space-y-4 rounded-xl bg-orange-50/70 p-4 text-xs">
+                        <div>
+                            <label for="task-assignee" class="flex items-center gap-1.5 font-semibold text-gray-700">👤 Penanggung Jawab (Assignee)</label>
+                            <select id="task-assignee" name="assigned_to"
+                                    class="mt-2 w-full rounded-lg border-0 bg-white py-2 text-sm shadow-sm focus:ring-2 focus:ring-orange-500">
+                                <option value="">— Belum ditugaskan —</option>
+                                @foreach ($people as $person)
+                                    <option value="{{ $person->id }}" @selected((string) old('assigned_to', $task->assigned_to) === (string) $person->id)>
+                                        {{ $person->name }} ({{ $person->email }}){{ $board->isOwnedBy($person) ? ' · Owner' : '' }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
 
                     {{-- KANAN --}}
                     <aside class="space-y-4 rounded-xl bg-orange-50/70 p-4 text-xs">

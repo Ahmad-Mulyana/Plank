@@ -48,6 +48,15 @@ Route::middleware('auth')->group(function () {
     Route::patch('/tasks/{task}/move', [TaskController::class, 'move'])
         ->name('tasks.move');
 
+    Route::post('/tasks/{task}/images', [TaskImageController::class, 'store'])
+    ->name('tasks.images.store');
+
+    Route::patch('/task-images/{taskImage}', [TaskImageController::class, 'update'])
+    ->name('task-images.update');
+
+    Route::delete('/task-images/{taskImage}', [TaskImageController::class, 'destroy'])
+    ->name('task-images.destroy');
+
     // Label board (hanya pemilik)
     Route::resource('boards.labels', LabelController::class)
         ->shallow()

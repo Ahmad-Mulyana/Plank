@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Support\TaskImageStorage;
 
 class Task extends Model
 {
@@ -67,5 +69,15 @@ class Task extends Model
     protected function isOverdue(): Attribute
     {
         return Attribute::get(fn () => $this->due_date !== null && $this->due_date->isPast() && ! $this->due_date->isToday());
+    }
+
+    protected static function booted(): void
+    {
+        static::deleted(fn (Task $task) => TaskImageStorage::deleteForTasks([$task->id]));
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(TaskImage::class);
     }
 }

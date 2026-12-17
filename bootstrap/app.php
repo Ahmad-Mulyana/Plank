@@ -5,6 +5,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use App\Http\Middleware\ExpectJsonForTaskImages;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -14,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         // User yang sudah login & membuka /login atau /register diarahkan ke Boards
+        $middleware->prepend(ExpectJsonForTaskImages::class);
         $middleware->redirectUsersTo(fn () => route('boards.index'));
     })
     ->withExceptions(function (Exceptions $exceptions) {

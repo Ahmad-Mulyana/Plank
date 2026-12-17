@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
+use App\Support\TaskImageStorage;
 
 class User extends Authenticatable
 {
@@ -108,5 +109,20 @@ class User extends Authenticatable
     public function assignedTasks(): HasMany
     {
         return $this->hasMany(Task::class, 'assigned_to');
+    }
+
+    protected array $taskIdsPendingCleanup = [];
+
+    protected static function booted(): void
+    {
+        static::deleting(function (User $user) {
+            $user->taskIdsPendingCleanup = Task::whereHas('column.board', fn ($q) => $q->where('owner_id', $user->id))
+                ->pluck('id')
+                ->all();
+    });
+
+        static::deleted(function (User $user) {
+            TaskImageStorage::deleteForTasks($user->taskIdsPendingCleanup);
+    });
     }
 }

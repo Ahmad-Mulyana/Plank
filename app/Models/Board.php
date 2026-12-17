@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use App\Support\TaskImageStorage;
 
 class Board extends Model
 {
@@ -70,5 +71,18 @@ class Board extends Model
     public function hasAccess(User $user): bool
     {
         return $this->isOwnedBy($user) || $this->members()->whereKey($user->id)->exists();
+    }
+
+    protected array $taskIdsPendingCleanup = [];
+
+    protected static function booted(): void
+    {
+        static::deleting(function (Board $board) {
+            $board->taskIdsPendingCleanup = $board->tasks()->pluck('tasks.id')->all();
+    });
+
+        static::deleted(function (Board $board) {
+            TaskImageStorage::deleteForTasks($board->taskIdsPendingCleanup);
+    });
     }
 }

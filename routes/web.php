@@ -6,6 +6,7 @@ use App\Http\Controllers\ColumnController;
 use App\Http\Controllers\LabelController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\TaskImageController;
 use Illuminate\Support\Facades\Route;
 
 // Landing page = halaman login.
@@ -65,6 +66,14 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/boards/{board}/members/{user}', [MemberController::class, 'destroy'])
         ->name('members.destroy');
+
+    Route::resource('tasks.images', TaskImageController::class)
+    ->scoped()
+    ->only(['index', 'store', 'show', 'update', 'destroy']);
+
+    Route::get('/tasks/{task}/images/{image}/content', [TaskImageController::class, 'content'])
+    ->scopeBindings()
+    ->name('tasks.images.content');
 });
 
 require __DIR__.'/auth.php';

@@ -60,6 +60,15 @@ return [
             'report' => false,
         ],
 
+        'task_images' => [
+        'driver' => 'local',
+        'root' => database_path('images'),
+        'visibility' => 'private',
+        'serve' => false,
+        'throw' => false,
+        'report' => false,
+        ],
+
     ],
 
     /*

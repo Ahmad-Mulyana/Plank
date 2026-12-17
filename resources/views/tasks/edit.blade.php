@@ -237,12 +237,12 @@
                     @csrf @method('DELETE')
                 </form>
 
-                <form id="upload-task-images" method="POST" action="{{ route('tasks.images.store', $task) }}" enctype="multipart/form-data" class="hidden">
+                <form id="upload-task-images" method="POST" action="{{ route('tasks.attachments.store', $task) }}" enctype="multipart/form-data" class="hidden">
                     @csrf
                 </form>
 
                 @foreach ($task->images as $image)
-                    <form id="delete-image-{{ $image->id }}" method="POST" action="{{ route('task-images.destroy', $image) }}" class="hidden">
+                    <form id="delete-image-{{ $image->id }}" method="POST" action="{{ route('tasks.attachments.destroy', [$task, $image]) }}" class="hidden">
                         @csrf @method('DELETE')
                     </form>
                 @endforeach
@@ -261,7 +261,7 @@
             <button type="button" @click="editId = null" class="text-gray-400 hover:text-gray-700">✕</button>
         </div>
 
-        <form method="POST" :action="'/task-images/' + editId" enctype="multipart/form-data" class="space-y-3">
+        <form method="POST" :action="'{{ url('/tasks/' . $task->id . '/attachments') }}/' + editId" enctype="multipart/form-data" class="space-y-3">
             @csrf
             @method('PATCH')
 

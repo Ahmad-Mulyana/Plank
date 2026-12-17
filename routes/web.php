@@ -8,6 +8,7 @@ use App\Http\Controllers\MemberController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskImageController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TaskAttachmentController;
 
 // Landing page = halaman login.
 // User yang sudah login otomatis diteruskan ke Boards oleh middleware guest.
@@ -49,15 +50,15 @@ Route::middleware('auth')->group(function () {
     Route::patch('/tasks/{task}/move', [TaskController::class, 'move'])
         ->name('tasks.move');
 
-    Route::post('/tasks/{task}/images', [TaskImageController::class, 'store'])
-    ->name('tasks.images.store');
+    Route::post('/tasks/{task}/attachments', [TaskAttachmentController::class, 'store'])
+        ->name('tasks.attachments.store');
 
-    Route::patch('/task-images/{taskImage}', [TaskImageController::class, 'update'])
-    ->name('task-images.update');
+    Route::patch('/tasks/{task}/attachments/{image}', [TaskAttachmentController::class, 'update'])
+        ->scopeBindings()->name('tasks.attachments.update');
 
-    Route::delete('/task-images/{taskImage}', [TaskImageController::class, 'destroy'])
-    ->name('task-images.destroy');
-
+    Route::delete('/tasks/{task}/attachments/{image}', [TaskAttachmentController::class, 'destroy'])
+        ->scopeBindings()->name('tasks.attachments.destroy');
+        
     // Label board (hanya pemilik)
     Route::resource('boards.labels', LabelController::class)
         ->shallow()

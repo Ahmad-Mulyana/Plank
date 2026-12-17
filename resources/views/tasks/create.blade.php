@@ -32,7 +32,7 @@
         <div class="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl">
             <div class="h-1 bg-gradient-to-r from-orange-600 to-emerald-600"></div>
 
-            <form id="task-form" method="POST" action="{{ $action }}"
+            <form id="task-form" method="POST" action="{{ $action }}" enctype="multipart/form-data"
                   x-data="{
                       col: @js($column?->name),
                       prio: @js($priority),
@@ -127,6 +127,39 @@
                             </select>
                         </div>
 
+                        <div class="mt-6 border-t border-gray-100 pt-5" x-data="taskImages()">
+                            <p class="text-xs font-semibold text-gray-700">
+                                Lampiran Gambar (<span x-text="items.length"></span>)
+                            </p>
+
+                            <input type="file" accept="image/jpeg,image/png,image/webp" multiple class="mt-2 text-xs"
+                                    @change="add($event)">
+                            <p class="mt-1 text-[11px] text-gray-400">JPG, PNG, WebP. Maks. 5 MB per file, 10 file.</p>
+
+                            {{-- input ini yang benar-benar dikirim ke server --}}
+                            <input type="file" name="images[]" multiple x-ref="files" class="hidden">
+
+                            <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                <template x-for="(item, i) in items" :key="item.key">
+                                    <div class="overflow-hidden rounded-lg border border-gray-200 bg-white p-2 text-xs">
+                                        <img :src="item.url" :alt="item.file.name" class="aspect-[4/3] w-full rounded object-cover">
+                                        <p class="mt-1 truncate font-medium" x-text="item.file.name"></p>
+                                        <input type="text" name="captions[]" x-model="item.caption" maxlength="255"
+                                                placeholder="Keterangan" class="mt-1 w-full rounded-md border-gray-200 px-2 py-1 text-xs">
+                                        <div class="mt-2 flex gap-1">
+                                            <label class="flex-1 cursor-pointer rounded bg-orange-50 py-1 text-center text-[11px] font-semibold text-orange-700">
+                                                Ganti
+                                                <input type="file" accept="image/jpeg,image/png,image/webp" class="hidden"
+                                                        @change="replace(i, $event)">
+                                            </label>
+                                            <button type="button" @click="remove(i)"
+                                                    class="flex-1 rounded bg-red-50 py-1 text-[11px] font-semibold text-red-600">Hapus</button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
                         <div>
                             <p class="flex items-center gap-1.5 font-semibold text-gray-700">⚑ Prioritas</p>
                             <div class="mt-2 grid grid-cols-4 gap-1 rounded-lg bg-white p-1 shadow-sm">
@@ -198,4 +231,48 @@
         </div>
 
     </div>
+
+    <script>
+    function taskImages() {
+        let key = 0;
+
+        return {
+            items: [],
+            valid(file) {
+                const ok = ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) && file.size <= 5 * 1024 * 1024;
+                if (! ok) alert(file.name + ': harus JPG/PNG/WebP dan maksimal 5 MB.');
+                return ok;
+            },
+            make(file, caption = '') {
+                return { key: ++key, file, caption, url: URL.createObjectURL(file) };
+            },
+            add(e) {
+                for (const file of e.target.files) {
+                    if (this.items.length < 10 && this.valid(file)) this.items.push(this.make(file));
+                }
+                e.target.value = '';
+                this.sync();
+            },
+            replace(i, e) {
+                const file = e.target.files[0];
+                if (file && this.valid(file)) {
+                    URL.revokeObjectURL(this.items[i].url);
+                    this.items.splice(i, 1, this.make(file, this.items[i].caption));
+                    this.sync();
+                }
+                e.target.value = '';
+            },
+            remove(i) {
+                URL.revokeObjectURL(this.items[i].url);
+                this.items.splice(i, 1);
+                this.sync();
+            },
+            sync() {
+                const data = new DataTransfer();
+                this.items.forEach(item => data.items.add(item.file));
+                this.$refs.files.files = data.files;
+            },
+        };
+    }
+</script>
 </x-plank-layout>

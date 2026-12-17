@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use App\Support\TaskImageStorage;
 
 /**
  * Halaman create / edit task (design/createEditTask.png).
@@ -55,6 +56,13 @@ class TaskController extends Controller
         $labels = $data['labels'] ?? [];
         unset($data['labels']);
 
+                $request->validate([
+            'images'     => ['nullable', 'array', 'max:10'],
+            'images.*'   => TaskImageStorage::RULES,
+            'captions'   => ['nullable', 'array'],
+            'captions.*' => ['nullable', 'string', 'max:255'],
+        ]);
+
         DB::transaction(function () use ($request, $data, $labels) {
             $task = Task::create($data + [
                 'created_by' => $request->user()->id,
@@ -62,6 +70,12 @@ class TaskController extends Controller
             ]);
 
             $task->labels()->sync($labels);
+
+            foreach ($request->file('images', []) as $i => $file) {
+                $task->images()->create(
+                    TaskImageStorage::store($task->id, $file) + ['caption' => $request->input("captions.$i")]
+                );
+            }
         });
 
         return redirect()
@@ -108,22 +122,19 @@ class TaskController extends Controller
     }
 
     // DELETE /tasks/{task}  -> tasks.destroy
-    public function destroy(Task $task): RedirectResponse
+        public function destroy(Task $task): RedirectResponse
     {
-        foreach ($task->images as $image) {
-            if ($image->path && Storage::disk('public')->exists($image->path)) {
-        Storage::disk('public')->delete($image->path);
-    }
-}
-        Storage::disk('public')->deleteDirectory("task-images/{$task->id}");
+        $board = $this->boardOf($task);
+        Gate::authorize('view', $board);
 
+        // file gambar ikut terhapus lewat event 'deleted' di model Task
         $task->delete();
 
         return redirect()
             ->route('boards.show', $board)
             ->with('status', 'Tugas berhasil dihapus.');
     }
-
+    
     // PATCH /tasks/{task}/move  (dir = prev|next)  -> tasks.move
     // Dipakai tombol panah ← → di kartu Kanban.
     public function move(Request $request, Task $task): RedirectResponse

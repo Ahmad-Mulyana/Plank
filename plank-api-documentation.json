@@ -1,0 +1,3341 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Plank API Documentation",
+    "version": "1.0.0",
+    "description": "Existing Laravel web routes (session authentication, HTML views and redirects), plus proposed JSON task image CRUD. Not an existing REST API. Auth form routes follow Laravel Breeze conventions and should be verified against routes/auth.php. No /api prefix is assumed."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "paths": {
+    "/login": {
+      "get": {
+        "summary": "Display authentication form",
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "get_login",
+        "x-implementation-status": "existing",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          }
+        }
+      },
+      "post": {
+        "summary": "Submit login form",
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "post_login",
+        "x-implementation-status": "existing",
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "remember": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/register": {
+      "get": {
+        "summary": "Display authentication form",
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "get_register",
+        "x-implementation-status": "existing",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          }
+        }
+      },
+      "post": {
+        "summary": "Submit register form",
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "post_register",
+        "x-implementation-status": "existing",
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "password_confirmation": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "name",
+                  "email",
+                  "password",
+                  "password_confirmation"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/forgot-password": {
+      "get": {
+        "summary": "Display authentication form",
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "get_forgot_password",
+        "x-implementation-status": "existing",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          }
+        }
+      },
+      "post": {
+        "summary": "Submit forgot-password form",
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "post_forgot_password",
+        "x-implementation-status": "existing",
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reset-password/{token}": {
+      "get": {
+        "summary": "Display authentication form",
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "get_reset_password_token",
+        "x-implementation-status": "existing",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          }
+        },
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/reset-password": {
+      "post": {
+        "summary": "Submit reset-password form",
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "post_reset_password",
+        "x-implementation-status": "existing",
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "password_confirmation": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "token",
+                  "email",
+                  "password",
+                  "password_confirmation"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/logout": {
+      "post": {
+        "summary": "Logout",
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "post_logout",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ]
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Redirect to login",
+        "tags": [
+          "Navigation"
+        ],
+        "operationId": "get_",
+        "x-implementation-status": "existing",
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          }
+        }
+      }
+    },
+    "/dashboard": {
+      "get": {
+        "summary": "Redirect to boards",
+        "tags": [
+          "Navigation"
+        ],
+        "operationId": "get_dashboard",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        }
+      }
+    },
+    "/profile": {
+      "get": {
+        "summary": "Edit profile form",
+        "tags": [
+          "Profile"
+        ],
+        "operationId": "get_profile",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update profile",
+        "tags": [
+          "Profile"
+        ],
+        "operationId": "patch_profile",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                },
+                "required": [
+                  "name",
+                  "email"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete account",
+        "tags": [
+          "Profile"
+        ],
+        "operationId": "delete_profile",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/boards": {
+      "get": {
+        "summary": "List owned and shared boards",
+        "tags": [
+          "Boards"
+        ],
+        "operationId": "get_boards",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Create board with default columns",
+        "tags": [
+          "Boards"
+        ],
+        "operationId": "post_boards",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/boards/{board}": {
+      "get": {
+        "summary": "View board and filter tasks",
+        "tags": [
+          "Boards"
+        ],
+        "operationId": "get_boards_board",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            }
+          },
+          {
+            "name": "assignee",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "Update board (owner only)",
+        "tags": [
+          "Boards"
+        ],
+        "operationId": "put_boards_board",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update board (owner only)",
+        "tags": [
+          "Boards"
+        ],
+        "operationId": "patch_boards_board",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete board (owner only)",
+        "tags": [
+          "Boards"
+        ],
+        "operationId": "delete_boards_board",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ]
+      }
+    },
+    "/boards/{board}/columns": {
+      "post": {
+        "summary": "Create column (owner only)",
+        "tags": [
+          "Columns"
+        ],
+        "operationId": "post_boards_board_columns",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/columns/{column}": {
+      "put": {
+        "summary": "Update column (owner only)",
+        "tags": [
+          "Columns"
+        ],
+        "operationId": "put_columns_column",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "column",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update column (owner only)",
+        "tags": [
+          "Columns"
+        ],
+        "operationId": "patch_columns_column",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "column",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete column (owner only)",
+        "tags": [
+          "Columns"
+        ],
+        "operationId": "delete_columns_column",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "column",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ]
+      }
+    },
+    "/boards/{board}/labels": {
+      "post": {
+        "summary": "Create label (owner only)",
+        "tags": [
+          "Labels"
+        ],
+        "operationId": "post_boards_board_labels",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 50
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "color"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/labels/{label}": {
+      "put": {
+        "summary": "Update label (owner only)",
+        "tags": [
+          "Labels"
+        ],
+        "operationId": "put_labels_label",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "label",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 50
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "color"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update label (owner only)",
+        "tags": [
+          "Labels"
+        ],
+        "operationId": "patch_labels_label",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "label",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 50
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "color"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete label (owner only)",
+        "tags": [
+          "Labels"
+        ],
+        "operationId": "delete_labels_label",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "label",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ]
+      }
+    },
+    "/boards/{board}/tasks/create": {
+      "get": {
+        "summary": "Create task form",
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "get_boards_board_tasks_create",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "column",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/boards/{board}/tasks": {
+      "post": {
+        "summary": "Create task",
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "post_boards_board_tasks",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "maxLength": 5000
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      "urgent"
+                    ]
+                  },
+                  "due_date": {
+                    "type": "string",
+                    "format": "date",
+                    "nullable": true
+                  },
+                  "board_column_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "assigned_to": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "priority",
+                  "board_column_id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{task}/edit": {
+      "get": {
+        "summary": "Edit task form",
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "get_tasks_task_edit",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/tasks/{task}": {
+      "put": {
+        "summary": "Update task",
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "put_tasks_task",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "maxLength": 5000
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      "urgent"
+                    ]
+                  },
+                  "due_date": {
+                    "type": "string",
+                    "format": "date",
+                    "nullable": true
+                  },
+                  "board_column_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "assigned_to": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "priority",
+                  "board_column_id"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update task",
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "patch_tasks_task",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "maxLength": 5000
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      "urgent"
+                    ]
+                  },
+                  "due_date": {
+                    "type": "string",
+                    "format": "date",
+                    "nullable": true
+                  },
+                  "board_column_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "assigned_to": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "priority",
+                  "board_column_id"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete task",
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "delete_tasks_task",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ]
+      }
+    },
+    "/tasks/{task}/move": {
+      "patch": {
+        "summary": "Move task to adjacent column",
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "patch_tasks_task_move",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dir": {
+                    "type": "string",
+                    "enum": [
+                      "prev",
+                      "next"
+                    ]
+                  }
+                },
+                "required": [
+                  "dir"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/members": {
+      "get": {
+        "summary": "List team boards",
+        "tags": [
+          "Members"
+        ],
+        "operationId": "get_members",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "latest",
+                "name",
+                "members",
+                "role"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/boards/{board}/members": {
+      "get": {
+        "summary": "List board members and labels",
+        "tags": [
+          "Members"
+        ],
+        "operationId": "get_boards_board_members",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Add registered user by email (owner only)",
+        "tags": [
+          "Members"
+        ],
+        "operationId": "post_boards_board_members",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/boards/{board}/members/{user}": {
+      "delete": {
+        "summary": "Remove member (owner or self)",
+        "tags": [
+          "Members"
+        ],
+        "operationId": "delete_boards_board_members_user",
+        "x-implementation-status": "existing",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect after form submission",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ]
+      }
+    },
+    "/tasks/{task}/images": {
+      "get": {
+        "summary": "List task images",
+        "tags": [
+          "Task Images"
+        ],
+        "operationId": "get_tasks_task_images",
+        "x-implementation-status": "proposed",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TaskImage"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "description": "Proposed endpoint. Authorize board access through task.column.board; verify image belongs to task. Return 404 for mismatched image. Never expose filesystem paths."
+      },
+      "post": {
+        "summary": "Upload one or more images",
+        "tags": [
+          "Task Images"
+        ],
+        "operationId": "post_tasks_task_images",
+        "x-implementation-status": "proposed",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TaskImage"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          },
+          "413": {
+            "description": "Upload too large"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "images[]": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 10
+                  }
+                },
+                "required": [
+                  "images[]"
+                ]
+              }
+            }
+          }
+        },
+        "description": "Proposed endpoint. Authorize board access through task.column.board; verify image belongs to task. Return 404 for mismatched image. Never expose filesystem paths. Validate actual MIME JPEG/PNG/WebP, maximum 5 MiB per file; generate unique filename. Use POST with _method=PATCH for PHP multipart replacement."
+      }
+    },
+    "/tasks/{task}/images/{image}": {
+      "get": {
+        "summary": "Read image metadata",
+        "tags": [
+          "Task Images"
+        ],
+        "operationId": "get_tasks_task_images_image",
+        "x-implementation-status": "proposed",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TaskImage"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "image",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "description": "Proposed endpoint. Authorize board access through task.column.board; verify image belongs to task. Return 404 for mismatched image. Never expose filesystem paths."
+      },
+      "post": {
+        "summary": "Replace image (multipart POST with Laravel method spoofing)",
+        "tags": [
+          "Task Images"
+        ],
+        "operationId": "post_tasks_task_images_image",
+        "x-implementation-status": "proposed",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TaskImage"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          },
+          "413": {
+            "description": "Upload too large"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "image",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "_method": {
+                    "type": "string",
+                    "enum": [
+                      "PATCH"
+                    ]
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "_method",
+                  "image"
+                ]
+              }
+            }
+          }
+        },
+        "description": "Proposed endpoint. Authorize board access through task.column.board; verify image belongs to task. Return 404 for mismatched image. Never expose filesystem paths. Validate actual MIME JPEG/PNG/WebP, maximum 5 MiB per file; generate unique filename. Use POST with _method=PATCH for PHP multipart replacement."
+      },
+      "patch": {
+        "summary": "Replace image",
+        "tags": [
+          "Task Images"
+        ],
+        "operationId": "patch_tasks_task_images_image",
+        "x-implementation-status": "proposed",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TaskImage"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          },
+          "413": {
+            "description": "Upload too large"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "image",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "image"
+                ]
+              }
+            }
+          }
+        },
+        "description": "Proposed endpoint. Authorize board access through task.column.board; verify image belongs to task. Return 404 for mismatched image. Never expose filesystem paths. Validate actual MIME JPEG/PNG/WebP, maximum 5 MiB per file; generate unique filename. Use POST with _method=PATCH for PHP multipart replacement."
+      },
+      "delete": {
+        "summary": "Delete image and physical file",
+        "tags": [
+          "Task Images"
+        ],
+        "operationId": "delete_tasks_task_images_image",
+        "x-implementation-status": "proposed",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Image and file deleted; no response body"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "image",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token from Laravel session/form."
+          }
+        ],
+        "description": "Proposed endpoint. Authorize board access through task.column.board; verify image belongs to task. Return 404 for mismatched image. Never expose filesystem paths."
+      }
+    },
+    "/tasks/{task}/images/{image}/content": {
+      "get": {
+        "summary": "Serve authorized image file",
+        "tags": [
+          "Task Images"
+        ],
+        "operationId": "get_tasks_task_images_image_content",
+        "x-implementation-status": "proposed",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Image bytes",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Validation failed for JSON requests; browser forms may redirect"
+          },
+          "419": {
+            "description": "CSRF token mismatch or expired session"
+          },
+          "401": {
+            "description": "Unauthenticated JSON request; browser may redirect to login"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "image",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "description": "Proposed endpoint. Authorize board access through task.column.board; verify image belongs to task. Return 404 for mismatched image. Never expose filesystem paths."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "laravel_session",
+        "description": "Default cookie name; actual name depends on Laravel configuration."
+      }
+    },
+    "schemas": {
+      "TaskImage": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "task_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "original_name": {
+            "type": "string"
+          },
+          "mime_type": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "task_id",
+          "original_name",
+          "mime_type",
+          "size_bytes",
+          "url"
+        ]
+      }
+    }
+  },
+  "x-task-image-design": {
+    "status": "proposed",
+    "relationship": "tasks 1:N task_images",
+    "storage_root": "database/images",
+    "laravel_disk_root": "database_path('images')",
+    "public": false,
+    "table": {
+      "id": "BIGINT UNSIGNED PK",
+      "task_id": "BIGINT UNSIGNED FK tasks.id ON DELETE CASCADE",
+      "original_name": "VARCHAR(255)",
+      "path": "VARCHAR(255) UNIQUE, relative to disk root",
+      "mime_type": "VARCHAR(100)",
+      "size_bytes": "BIGINT UNSIGNED",
+      "created_at": "TIMESTAMP",
+      "updated_at": "TIMESTAMP"
+    },
+    "rules": [
+      "Store generated filenames under task-specific directories; never trust client filenames.",
+      "Serve through authenticated controller, not public symlink.",
+      "Delete files on image replacement/deletion and task or board deletion; database cascades alone do not delete files.",
+      "Coordinate database transactions and filesystem cleanup, including failed uploads and replacement rollback.",
+      "Exclude uploaded images from Git; ensure directory writable and backed up.",
+      "Limits: 5 MiB per image, 10 images per upload request; proposed defaults."
+    ]
+  }
+}
